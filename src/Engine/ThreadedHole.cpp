@@ -2,7 +2,7 @@
 
 namespace Engine
 {
-	ThreadedHole::ThreadedHole(double const &Lteff, double const &Lth, double const &Dnmin, MechanicalProperties const &mechanicalProperties)
+	ThreadedHole::ThreadedHole(double const &Lteff, double const &Lth, double const &Dnmin, MechanicalProperties const &mechanicalProperties) noexcept
 	{
 		Lteff_ = Lteff;
 		Lth_ = Lth;

@@ -36,7 +36,7 @@ namespace Application
 
 		
 	private:
-		std::unique_ptr <bool> isNut_;
+		bool isNut_;
 		std::unique_ptr <Engine::Screw> screw_;
 		std::unique_ptr <Engine::Nut> nut_;
 		std::unique_ptr <Engine::ThreadedHole> threadedHole_;

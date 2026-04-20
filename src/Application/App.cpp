@@ -46,16 +46,17 @@ namespace Application
 
 	void Application::SetBoltAssembly()
 	{
-		boltAssembly_ = std::make_unique<Engine::BoltAssembly>(isNut_, screw_, nut_, threadedHole_, clampedParts_, washer_, threadCoef_, headCoef_, loadCase_, torque_);
+		boltAssembly_ = std::make_unique<Engine::BoltAssembly>(isNut_, *screw_, *nut_, *threadedHole_, clampedParts_,
+			*washer_, *threadCoef_, *headCoef_, *loadCase_, *torque_);
 	}
 
-	void Application::Init()
+	void Application::Init() noexcept
 	{
 		// *****************************************************************************************
 		//                                      EXAMPLES
 		// *****************************************************************************************
 		
-		bool isNut = true;
+		isNut_ = true;
 		//******
 		// Screw
 		//******
@@ -69,25 +70,25 @@ namespace Application
 		double d2 = 13.02;										   // Thread Flank Diameter
 		double d3 = 12.15;										   // Threaded End Diameter
 		double ds = 14;											   // Diameter Of The Smooth Section
-		double d0 = 27.6;										   // Support Diameter Under The Head
+		double d0bolt = 27.6;									   // Support Diameter Under The Head
 		double alpha = 60;										   // Angle
 
 		Engine::MechanicalProperties ScrewMechProp{210000, 900};
 
-		CreateScrew(isISO, screwGrade, headType, P, L, Lf, d, d2 ,d3, ds, d0, alpha, ScrewMechProp);
+		CreateScrew(isISO, screwGrade, headType, P, L, Lf, d, d2 ,d3, ds, d0bolt, alpha, ScrewMechProp);
 
 		//****
 		// Nut
 		//****
 		Engine::NutGrade nutGrade{ Engine::NutGrade::C10 };
-		double e = 15.9;  // Thickness
-		double d0 = 27.6; // Contact Diameter
-		double D = 27.6;  // External Diameter
-		double Cf = 20;   // Brake Torque
+		double e = 15.9;     // Thickness
+		double d0nut = 27.6; // Contact Diameter
+		double D = 27.6;     // External Diameter
+		double Cf = 20;      // Brake Torque
 
 		Engine::MechanicalProperties NutMechProp{210000, 900};
 
-		CreateNut(nutGrade, isNut, e, d0, D, Cf, NutMechProp);
+		CreateNut(nutGrade, isNut_, e, d0nut, D, Cf, NutMechProp);
 
 		//**************
 		// Threaded Hole
@@ -98,7 +99,7 @@ namespace Application
 
 		Engine::MechanicalProperties ThreadedHoleProp{210000, 900};
 
-		CreateThreadedHole(isNut, Lteff, Lth, Dnmin, ThreadedHoleProp);
+		CreateThreadedHole(isNut_, Lteff, Lth, Dnmin, ThreadedHoleProp);
 
 		//**************
 		// Clamped Parts
@@ -115,7 +116,7 @@ namespace Application
 
 		Engine::MechanicalProperties P1MechProp{210000, 215};
 
-		Engine::ClampedPart part1 = Engine::ClampedPart{ dh1, nupmin1, ep1, length1, width1, P1MechProp, d0 };
+		Engine::ClampedPart part1 = Engine::ClampedPart{ dh1, nupmin1, ep1, length1, width1, P1MechProp, std::min(d0bolt, d0nut) };
 		clampedParts.push_back(part1);
 
 		//Part 2
@@ -127,19 +128,21 @@ namespace Application
 
 		Engine::MechanicalProperties P2MechProp{210000, 400};
 
-		Engine::ClampedPart part2 = Engine::ClampedPart{ dh2, nupmin2, ep2, length2, width2, P2MechProp, d0 };
+		Engine::ClampedPart part2 = Engine::ClampedPart{ dh2, nupmin2, ep2, length2, width2, P2MechProp, std::min(d0bolt, d0nut) };
 		clampedParts.push_back(part2);
+
+		CreateClampedParts(clampedParts);
 
 		//*******
 		// Washer
 		//*******
 		Engine::WasherLocation loc = Engine::WasherLocation::NONE;
-		double d1 = 0; // Hole Diameter    
-		double d2 = 0; // External Diameter
-		double e = 0;  // Compressed Thickness
+		double d1washer = 0; // Hole Diameter    
+		double d2washer = 0; // External Diameter
+		double ewasher = 0;  // Compressed Thickness
 
 		Engine::MechanicalProperties washerMechProp{0, 0};
-		CreateWasher(loc, d1, d2, e, washerMechProp);
+		CreateWasher(loc, d1washer, d2washer, ewasher, washerMechProp);
 
 		//****************
 		// Friction Thread
@@ -178,5 +181,23 @@ namespace Application
 		CreateTorque(T, Tol, angle, disp);
 
 		SetBoltAssembly();
+
+		//**********************
+		// Compute Flexibilities
+		//**********************
+		boltAssembly_->SetEquivalentLengths();
+
+		//*************************
+		// Compute Compressive Cone
+		//*************************
+		boltAssembly_->SetTanPhi();
+		boltAssembly_->ComputeConeHeight();
+		boltAssembly_->InitCompressiveCones();
+		boltAssembly_->ComputeBoltFlexibilities();
+
+		//*************
+		// Compute beta
+		//*************
+		boltAssembly_->ComputeBeta();
 	}
 }

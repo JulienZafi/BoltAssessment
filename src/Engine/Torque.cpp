@@ -2,7 +2,7 @@
 
 namespace Engine
 {
-	Torque::Torque(double const &T, double const &Tol, double const &angle, double const &disp)
+	Torque::Torque(double const &T, double const &Tol, double const &angle, double const &disp) noexcept
 	{
 		T_ = T;
 		Tol_ = Tol;

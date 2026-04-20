@@ -1,3 +1,5 @@
+#include <algorithm>
+
 #include "Screw.hpp"
 #include "Utility.hpp"
 
@@ -34,7 +36,7 @@ namespace Engine
 		
 		deq_ = (d2 + d3) / 2;
 		ds_ = ds;
-		deq_ = min(ds_, deq_);
+		deq_ = std::min(ds_, deq_);
 
 		d0_ = d0;
 		alpha_ = alpha;
