@@ -1,0 +1,34 @@
+#include "ClampedPart.hpp"
+
+#include <algorithm>
+
+namespace Engine
+{
+	ClampedPart::ClampedPart(double const &dh, double const &nupmin, double const &ep, double const &length, double const &width, MechanicalProperties const &mechanicalProperties, double const &d0)
+	{
+		dh_ = dh;
+		nupmin_ = nupmin;
+		ep_ = ep;
+		length_ = std::min(length, 3 * d0);
+		width_ = std::min(width, 3 * d0);
+		Dp_ = (length_ + width_) / 2;
+		
+
+		mechanicalProperties_ = mechanicalProperties;
+	}
+
+	void ClampedPart::InitCompressiveCone(double const& Dp, double const& tanPhi, double const& tanPhip, double const& H, double const& h)
+	{
+		compressiveCone_.InitCompressiveCone(Dp, tanPhi, tanPhip, H, h);
+	}
+
+	void ClampedPart::SetCompressiveConeD0sup(double const &d0sup)
+	{
+		compressiveCone_.SetD0sup(d0sup);
+	}
+
+	void ClampedPart::SetCompressiveConeD0inf(double const &d0inf)
+	{
+		compressiveCone_.SetD0inf(d0inf);
+	}
+}
