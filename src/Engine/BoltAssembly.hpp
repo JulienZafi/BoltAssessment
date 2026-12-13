@@ -16,11 +16,7 @@ namespace Engine
 	class BoltAssembly
 	{
 	public:
-<<<<<<< HEAD
 		BoltAssembly() = default;
-=======
-		BoltAssembly() = delete;
->>>>>>> Debug and updateAdd files via upload
 		BoltAssembly(bool const &isNut, Screw const &screw, Nut const &nut, ThreadedHole const &threadedHole, std::vector<ClampedPart> const &clampedParts,
 				Washer const &washer, Friction const &threadCoef, Friction const &headCoef, LoadCase const &loadCase, Torque const &torque) noexcept;
 		~BoltAssembly() = default;
@@ -32,11 +28,8 @@ namespace Engine
 		void InitCompressiveCones() noexcept;
 		void SetCompressiveConeD0sup() noexcept;
 		void SetCompressiveConeD0inf() noexcept;
-<<<<<<< HEAD
-=======
 		void ComputeBeta() noexcept;
 		void ComputeLambda() noexcept;
->>>>>>> Debug and updateAdd files via upload
 
 	private:
 		bool isNut_;
@@ -62,10 +55,8 @@ namespace Engine
 		double Sth_; // Thread
 		double Sn1_; // Engaged Threads (bolt)
 		double Sn2_; // Engaged Threads (Nut)
-<<<<<<< HEAD
-=======
+
 		double Sb_;  // Bolt flexibility
->>>>>>> Debug and updateAdd files via upload
 
 		// Compressive Flexibilities
 		double d0Bolt_;
@@ -76,13 +67,11 @@ namespace Engine
 		double Dp_;      // Max Diameter Of Clamped Parts
 		double H_;		 // Height Of Cone Sup
 		double h_;		 // Height Of Cone Inf
-<<<<<<< HEAD
-=======
+
 		double Sp_;      // Clamped parts flexibility
 
 		// Load introduction coefficient
 		double beta_;   // Load introduction coefficient
 		double lambda_; // Load factor
->>>>>>> Debug and updateAdd files via upload
 	};
 }
