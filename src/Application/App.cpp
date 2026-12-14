@@ -25,7 +25,15 @@ namespace Application
 
 	void Application::CreateWasher(Engine::WasherLocation const& loc, double const& d1, double const& d2, double const& e, Engine::MechanicalProperties const& mechanicalProperties) noexcept
 	{
-		washer_ = std::make_unique<Engine::Washer>(loc, d1, d2, e, mechanicalProperties);
+		if (loc == Engine::WasherLocation::HEAD)
+		{
+			headWasher_ = std::make_unique<Engine::Washer>(loc, d1, d2, e, mechanicalProperties);
+		}
+
+		if (loc == Engine::WasherLocation::NUT)
+		{
+			nutWasher_ = std::make_unique<Engine::Washer>(loc, d1, d2, e, mechanicalProperties);
+		}
 	}
 
 	void Application::CreateFrictionCoefficients(Engine::Friction const& threadCoef, Engine::Friction const& headCoef) noexcept
@@ -47,7 +55,7 @@ namespace Application
 	void Application::SetBoltAssembly()
 	{
 		boltAssembly_ = std::make_unique<Engine::BoltAssembly>(isNut_, *screw_, *nut_, *threadedHole_, clampedParts_,
-			*washer_, *threadCoef_, *headCoef_, *loadCase_, *torque_);
+			*headWasher_, *nutWasher_, *threadCoef_, *headCoef_, *loadCase_, *torque_);
 	}
 
 	void Application::Init() noexcept
@@ -136,13 +144,13 @@ namespace Application
 		//*******
 		// Washer
 		//*******
-		Engine::WasherLocation loc = Engine::WasherLocation::NONE;
 		double d1washer = 0; // Hole Diameter    
 		double d2washer = 0; // External Diameter
 		double ewasher = 0;  // Compressed Thickness
 
 		Engine::MechanicalProperties washerMechProp{0, 0};
-		CreateWasher(loc, d1washer, d2washer, ewasher, washerMechProp);
+		CreateWasher(Engine::WasherLocation::NUT, d1washer, d2washer, ewasher, washerMechProp);
+		CreateWasher(Engine::WasherLocation::HEAD, d1washer, d2washer, ewasher, washerMechProp);
 
 		//****************
 		// Friction Thread

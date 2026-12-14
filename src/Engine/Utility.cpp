@@ -8,7 +8,7 @@ namespace Engine
 {
 	double ComputeCircularSection(double const& diameter) noexcept
 	{
-		double section{ M_PI * diameter / 4 };
+		double section{ M_PI * diameter * diameter / 4 };
 
 		return section;
 	}

@@ -18,7 +18,7 @@ namespace Engine
 	public:
 		BoltAssembly() = default;
 		BoltAssembly(bool const &isNut, Screw const &screw, Nut const &nut, ThreadedHole const &threadedHole, std::vector<ClampedPart> const &clampedParts,
-				Washer const &washer, Friction const &threadCoef, Friction const &headCoef, LoadCase const &loadCase, Torque const &torque) noexcept;
+				Washer const &headWasher, Washer const &nutWasher, Friction const &threadCoef, Friction const &headCoef, LoadCase const &loadCase, Torque const &torque) noexcept;
 		~BoltAssembly() = default;
 
 		void SetEquivalentLengths() noexcept;
@@ -37,7 +37,8 @@ namespace Engine
 		Nut nut_;
 		ThreadedHole threadedHole_;
 		std::vector<ClampedPart> clampedParts_;
-		Washer washer_;
+		Washer nutWasher_;
+		Washer headWasher_;
 		Friction threadCoef_;
 		Friction headCoef_;
 		LoadCase loadCase_;

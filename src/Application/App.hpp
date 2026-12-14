@@ -41,7 +41,8 @@ namespace Application
 		std::unique_ptr <Engine::Nut> nut_;
 		std::unique_ptr <Engine::ThreadedHole> threadedHole_;
 		std::vector<Engine::ClampedPart> clampedParts_;
-		std::unique_ptr <Engine::Washer> washer_;
+		std::unique_ptr <Engine::Washer> nutWasher_;
+		std::unique_ptr <Engine::Washer> headWasher_;
 		std::unique_ptr <Engine::Friction> threadCoef_;
 		std::unique_ptr <Engine::Friction> headCoef_;
 		std::unique_ptr <Engine::LoadCase> loadCase_;

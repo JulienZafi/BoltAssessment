@@ -17,18 +17,28 @@ namespace Engine
 		mechanicalProperties_ = mechanicalProperties;
 	}
 
-	void ClampedPart::InitCompressiveCone(double const& Dp, double const& tanPhi, double const& tanPhip, double const& H, double const& h) noexcept
+	void ClampedPart::SetCompressiveCone(double const& Dp, double const& tanPhi, double const& tanPhip, double const& H, double const& h) noexcept
 	{
-		compressiveCone_.InitCompressiveCone(Dp, tanPhi, tanPhip, H, h);
+		compressiveCone_ = CompressiveCone::CompressiveCone(Dp, tanPhi, tanPhip, H, h);
 	}
 
-	void ClampedPart::SetCompressiveConeD0sup(double const &d0sup) noexcept
+	void ClampedPart::SetCompressiveConeD0sup(double const& d0sup) noexcept
 	{
-		compressiveCone_.SetD0sup(d0sup);
+		compressiveCone_.SetD0sup(d0sup);	
 	}
-
 	void ClampedPart::SetCompressiveConeD0inf(double const& d0inf) noexcept
 	{
 		compressiveCone_.SetD0inf(d0inf);
+	}
+
+	void ClampedPart::ComputeCompressiveConeShapes() noexcept
+	{
+		compressiveCone_.ComputeShapes(ep_);
+	}
+
+	void ClampedPart::ComputeFlexibility() noexcept
+	{
+		compressiveCone_.ComputeFlexibility();
+		Sp_ = compressiveCone_.GetSp();
 	}
 }

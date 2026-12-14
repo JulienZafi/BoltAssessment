@@ -1,8 +1,10 @@
+#include <algorithm>
+
 #include "CompressiveCone.hpp"
 
 namespace Engine
 {
-	void CompressiveCone::InitCompressiveCone(double const& Dp, double const& tanPhi, double const& tanPhip, double const& H, double const& h) noexcept
+	CompressiveCone::CompressiveCone(double const& Dp, double const& tanPhi, double const& tanPhip, double const& H, double const& h) noexcept
 	{
 		Dp_ = Dp;
 		tanPhi_ = tanPhi;
@@ -13,6 +15,16 @@ namespace Engine
 		d0inf_ = 0;
 	}
 
+	void CompressiveCone::ComputeShapes(double const& e) noexcept
+	{
+		double const Hi{ std::clamp((e * tanPhip_ + (d0inf_ - d0sup_) / 2) / (tanPhi_ + tanPhip_), 0.0, e) };
+
+		Lvsup_ = std::clamp((Dp_ - d0sup_) / (2 * tanPhi_), 0.0, Hi);       // cône sup
+		Lvinf_ = std::clamp((Dp_ - d0inf_) / (2 * tanPhip_), 0.0, e - Hi);  // cône inf
+		Lh_ = std::max(0.0, e - Lvsup_ - Lvinf_);                           // cylindre
+		d0cyl_ = d0sup_ + 2 * tanPhi_ * Lvsup_;
+	}
+
 	void CompressiveCone::SetD0sup(double const& d0sup)
 	{
 		d0sup_ = d0sup;
@@ -21,5 +33,10 @@ namespace Engine
 	void CompressiveCone::SetD0inf(double const& d0inf)
 	{
 		d0inf_ = d0inf;
+	}
+
+	void CompressiveCone::ComputeFlexibility() noexcept
+	{
+		// Compute the compressive flexibility of the cone based on its geometry and material properties
 	}
 }
