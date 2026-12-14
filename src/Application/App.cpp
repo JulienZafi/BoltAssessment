@@ -208,5 +208,10 @@ namespace Application
 		// Compute beta
 		//*************
 		boltAssembly_->ComputeBeta();
+
+		//***************
+		// Compute lambda
+		//***************
+		boltAssembly_->ComputeLambda();
 	}
 }

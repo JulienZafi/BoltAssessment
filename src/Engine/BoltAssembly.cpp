@@ -217,6 +217,6 @@ namespace Engine
 
 	void BoltAssembly::ComputeLambda() noexcept
 	{
-		lambda_ = 0;
+		lambda_ = lambda_ = beta_ * Sp_ / (Sp_ + Sb_);
 	}
 }
