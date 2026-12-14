@@ -23,6 +23,7 @@ namespace Engine
 		[[nodiscard]] inline const double GetCompressiveConeD0inf() const noexcept { return compressiveCone_.GetD0inf(); }
 		[[nodiscard]] inline const double GetThickness() const noexcept { return ep_; }
 		[[nodiscard]] inline const CompressiveCone GetCompressiveCone() const noexcept { return compressiveCone_; }
+		[[nodiscard]] inline const double GetSp() const noexcept { return Sp_; }
 
 	private:
 		double dh_;     // Hole diameter

@@ -34,6 +34,7 @@ namespace Engine
 		[[nodiscard]] inline const double GetCompressedThickness() const noexcept { return e_; }
 		[[nodiscard]] inline const MechanicalProperties GetMechanicalProperties() const noexcept { return mechanicalProperties_; }
 		[[nodiscard]] inline const CompressiveCone GetCompressiveCone() const noexcept { return compressiveCone_; }
+		[[nodiscard]] inline const double GetSp() const noexcept { return Sp_; }
 	private:
 		WasherLocation loc_;
 		double d1_; // Hole Diameter    

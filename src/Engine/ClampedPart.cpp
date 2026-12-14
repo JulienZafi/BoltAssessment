@@ -12,9 +12,10 @@ namespace Engine
 		length_ = std::min(length, 3 * d0);
 		width_ = std::min(width, 3 * d0);
 		Dp_ = (length_ + width_) / 2;
-		
 
 		mechanicalProperties_ = mechanicalProperties;
+
+		Sp_ = 0;
 	}
 
 	void ClampedPart::SetCompressiveCone(double const& Dp, double const& tanPhi, double const& tanPhip, double const& H, double const& h) noexcept
@@ -38,7 +39,7 @@ namespace Engine
 
 	void ClampedPart::ComputeFlexibility() noexcept
 	{
-		compressiveCone_.ComputeFlexibility();
+		compressiveCone_.ComputeFlexibility(dh_, mechanicalProperties_.GetYoungModulus());
 		Sp_ = compressiveCone_.GetSp();
 	}
 }

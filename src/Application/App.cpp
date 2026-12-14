@@ -202,6 +202,7 @@ namespace Application
 		boltAssembly_->ComputeConeHeight();
 		boltAssembly_->InitCompressiveCones();
 		boltAssembly_->ComputeBoltFlexibilities();
+		boltAssembly_->ComputeFlexibilities();
 
 		//*************
 		// Compute beta

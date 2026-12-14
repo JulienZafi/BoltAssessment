@@ -1,6 +1,7 @@
 #include <algorithm>
 
 #include "CompressiveCone.hpp"
+#include "Utility.hpp"
 
 namespace Engine
 {
@@ -35,8 +36,17 @@ namespace Engine
 		d0inf_ = d0inf;
 	}
 
-	void CompressiveCone::ComputeFlexibility() noexcept
+	void CompressiveCone::ComputeFlexibility(double const &dh, double const &E) noexcept
 	{
-		// Compute the compressive flexibility of the cone based on its geometry and material properties
+		// Cone sup
+		double Svsup{ ComputeCompressiveFlexibility(ShapeType::Cone, d0sup_, dh, Lvsup_, tanPhi_, E) };
+
+		// Cylinder
+		double Sh{ ComputeCompressiveFlexibility(ShapeType::Cylinder, d0cyl_, dh, Lh_, tanPhi_, E) };
+
+		// Cone inf
+		double Svinf{ ComputeCompressiveFlexibility(ShapeType::Cone, d0inf_, dh, Lvinf_, tanPhip_, E) };
+
+		Sp_ = Svsup + Sh + Svinf;
 	}
 }

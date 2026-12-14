@@ -18,6 +18,8 @@ namespace Engine
 		headCoef_ = headCoef;
 		loadCase_ = loadCase;
 		torque_ = torque;
+
+		Sp_ = 0;
 	}
 
 	void BoltAssembly::SetEquivalentLengths() noexcept
@@ -184,6 +186,18 @@ namespace Engine
 		if (d_nutWasher > 0)
 		{
 			nutWasher_.ComputeCompressiveConeShapes();
+		}
+	}
+
+	void BoltAssembly::ComputeFlexibilities() noexcept
+	{
+		headWasher_.ComputeFlexibility();
+		nutWasher_.ComputeFlexibility();
+		Sp_ = headWasher_.GetSp() + nutWasher_.GetSp();
+		for (auto &clampedPart : clampedParts_)
+		{
+			clampedPart.ComputeFlexibility();
+			Sp_ = Sp_ + clampedPart.GetSp();
 		}
 	}
 

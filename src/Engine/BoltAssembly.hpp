@@ -26,8 +26,7 @@ namespace Engine
 		void SetTanPhi() noexcept;
 		void ComputeConeHeight() noexcept;
 		void InitCompressiveCones() noexcept;
-		void SetCompressiveConeD0sup() noexcept;
-		void SetCompressiveConeD0inf() noexcept;
+		void ComputeFlexibilities() noexcept;
 		void ComputeBeta() noexcept;
 		void ComputeLambda() noexcept;
 

@@ -10,7 +10,7 @@ namespace Engine
 		~CompressiveCone() = default;
 
 		void ComputeShapes(double const& e) noexcept;
-		void ComputeFlexibility() noexcept;
+		void ComputeFlexibility(double const &dh, double const &E) noexcept;
 
 		void SetD0sup(double const& d0sup);
 		void SetD0inf(double const& d0inf);
